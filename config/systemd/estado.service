@@ -1,0 +1,53 @@
+[Unit]
+Description=Página de estado del servidor
+Documentation=file:///usr/local/lib/estado/estado.py
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/lib/estado/estado.py
+Environment=ESTADO_PUERTO=8080 ESTADO_DIRECCION=127.0.0.1 PYTHONDONTWRITEBYTECODE=1
+
+# Arranca solo y vuelve tras un fallo (incluido kill -s KILL)
+Restart=always
+RestartSec=2
+
+# Sin privilegios: usuario de sistema propio, sin shell ni capabilities.
+# Si alguien explota el servicio, obtiene un usuario que no puede hacer nada.
+User=estado
+Group=estado
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+
+# Aislamiento del sistema de archivos
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+UMask=0077
+
+# Aislamiento del kernel
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+# Red: solo IPv4/IPv6 y sockets locales
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+# Llamadas al sistema: solo las de un servicio normal
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

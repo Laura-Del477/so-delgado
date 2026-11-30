@@ -1,0 +1,13 @@
+[Unit]
+Description=Respaldo de /srv/proyecto en /srv/respaldos
+RequiresMountsFor=/srv/proyecto /srv/respaldos
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/respaldo.sh
+# Corre como root para leer todo, pero solo puede escribir en /srv/respaldos
+ProtectSystem=strict
+ReadWritePaths=/srv/respaldos /run/lock
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes

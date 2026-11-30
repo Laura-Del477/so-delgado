@@ -1,0 +1,18 @@
+# Respaldos locales y versiones anteriores
+/backups/
+/README.md.antes-correccion
+
+# Llaves y credenciales privadas
+/config/llaves/*
+!/config/llaves/.gitkeep
+*.pem
+*.key
+id_rsa
+id_ed25519
+*.ppk
+
+# Archivos temporales
+*.log
+*.tmp
+*~
+.DS_Store

@@ -1,0 +1,5 @@
+# beto (operador) solo puede reiniciar SSH, nada más. Privilegio mínimo.
+# Ruta absoluta y argumentos exactos: "sudo systemctl restart ssh" y nada más
+# (ni otros servicios ni "systemctl edit", que abriría un editor como root).
+# NOPASSWD porque nadie en este servidor tiene contraseña (solo llaves SSH).
+beto ALL=(root) NOPASSWD: /usr/bin/systemctl restart ssh

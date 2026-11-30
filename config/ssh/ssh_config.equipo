@@ -1,0 +1,10 @@
+# Bloque para ~/.ssh/config de SU EQUIPO (no de la VM).
+# Conexión directa al servidor de Laura: no usa reenvío NAT para SSH.
+Host srv
+    HostName 10.10.10.2
+    Port 22
+    User laura
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    # Túnel opcional: http://127.0.0.1:8080 del equipo -> puerto 8080 del servidor.
+    LocalForward 8080 127.0.0.1:8080

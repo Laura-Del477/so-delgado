@@ -1,0 +1,10 @@
+[Unit]
+Description=Respaldo cada hora de /srv/proyecto
+
+[Timer]
+OnCalendar=hourly
+# Si la VM estaba apagada a la hora programada, corre al arrancar
+Persistent=true
+
+[Install]
+WantedBy=timers.target
