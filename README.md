@@ -110,6 +110,8 @@ La auditoría todavía reportó la advertencia PKGS-7392, relacionada con paquet
 
 No se forzó su instalación ni se realizó un reinicio como parte de estas tareas.
 
+También permaneció la advertencia NAME-4210, relacionada con la información de versión de BIND visible en su banner.
+
 ## 9. Aspectos pendientes y precauciones
 
 La configuración del servidor no debe confundirse con una instalación desde cero. Antes de repetir cualquier procedimiento hay que revisar el estado actual de la máquina virtual.
